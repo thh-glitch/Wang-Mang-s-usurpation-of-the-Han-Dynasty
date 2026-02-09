@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中一中國歷史：王莽篡漢與新朝興亡</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f7f3e9;
+            --ink-black: #2c2c2c;
+            --stamp-red: #b22222;
+            --scroll-gold: #c5a059;
+            --paper-texture: rgba(255, 255, 255, 0.6);
+            --like-blue: #3b5998;
+            --wrong-red: #ffdada;
+            --correct-green: #d4edda;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Serif TC', serif;
+            background-color: var(--bg-color);
+            color: var(--ink-black);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .page-section {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .page-section.active { opacity: 1; transform: translateY(0); }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: var(--paper-texture);
+            padding: 40px;
+            border: 1px solid #dcdcdc;
+            position: relative;
+        }
+
+        h1, h2, h3 { color: var(--stamp-red); text-align: center; margin-bottom: 20px; }
+
+        .quiz-box {
+            background: #efe9d9;
+            padding: 25px;
+            margin: 20px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            background: white;
+            border: 1px solid #bbb;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .option-btn:hover { background: #f0f0f0; border-color: var(--stamp-red); }
+
+        .hidden-content { display: none; animation: fadeIn 0.8s ease forwards; }
+
+        .like-btn {
+            background: white; border: 2px solid var(--like-blue); color: var(--like-blue);
+            padding: 8px 20px; border-radius: 20px; cursor: pointer; font-weight: bold;
+            display: inline-flex; align-items: center; gap: 8px; margin-top: 10px;
+        }
+
+        .stamp-btn {
+            background: var(--stamp-red); color: white; padding: 15px 40px; border: none;
+            cursor: pointer; font-weight: bold; display: block; margin: 30px auto; font-size: 1.1rem;
+        }
+
+        .history-term { color: var(--stamp-red); font-weight: bold; }
+        .highlight { color: #d35400; font-weight: bold; }
+
+        /* 丹石動畫 */
+        .stone-container { text-align: center; margin: 30px 0; cursor: pointer; }
+        .stone-wrapper {
+            display: inline-block; padding: 40px; background: #888; border-radius: 50% 60% 50% 40%;
+            box-shadow: inset -10px -10px 20px #555, 5px 10px 20px rgba(0,0,0,0.3);
+        }
+        .stone-text {
+            display: none; color: #ff0000; font-weight: bold; font-size: 1.8rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2); letter-spacing: 5px; border: 2px solid #ff0000; padding: 10px;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .chaos-anim { text-align: center; margin-top: 40px; display: none; }
+        .chaos-txt { font-size: 2.5rem; color: var(--stamp-red); animation: shake 0.3s infinite; display: inline-block; }
+        @keyframes shake { 0% { transform: translate(1px, 1px); } 50% { transform: translate(-1px, -1px); } 100% { transform: translate(1px, 1px); } }
+    </style>
+</head>
+<body>
+
+    <section class="page-section active" id="sec-1">
+        <div class="container">
+            <h1>【序幕：儒家思想的重量】</h1>
+            <div class="quiz-box">
+                <p><strong>問題一：</strong> 在漢朝，讀書人（士人）最看重的個人特質與道德標準是什麼？</p>
+                <button class="option-btn" onclick="checkAnswer(this, false)">A. 講求功利，以家族致富為首要目標</button>
+                <button class="option-btn" onclick="checkAnswer(this, true, 'q1-ans')">B. 忠君愛國，將「忠誠」視為名教核心</button>
+                <button class="option-btn" onclick="checkAnswer(this, false)">C. 崇尚道家，追求個人自由與出世隱居</button>
+                <button class="option-btn" onclick="checkAnswer(this, false)">D. 重視法律，以嚴刑峻法治理百姓</button>
+            </div>
+            <div id="q1-ans" class="hidden-content quiz-box">
+                <p><strong>問題二：</strong> 為何「忠君」思想在漢朝會成為社會不可動搖的核心？</p>
+                <button class="option-btn" onclick="checkAnswer(this, false)">A. 因為漢朝法律規定不忠者皆須流放</button>
+                <button class="option-btn" onclick="checkAnswer(this, false)">B. 當時皇帝皆為聖人，百姓自發擁護</button>
+                <button class="option-btn" onclick="checkAnswer(this, true, 'sec-2-nav')">C. 漢武帝「獨尊儒術」後，儒家倫理成為官員考核與社會之本</button>
+                <button class="option-btn" onclick="checkAnswer(this, false)">D. 讀書人為了獲取商業利益而偽裝忠誠</button>
+            </div>
+            <div id="sec-2-nav" class="hidden-content">
+                <button class="stamp-btn" onclick="showNextSection('sec-2')">既然重視「忠」，王莽如何成功？</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-section" id="sec-2">
+        <div class="container">
+            <h2>壹．時勢：西漢末年的權力真空</h2>
+            <div class="quiz-box">
+                <p><strong>觀察以下西漢末年皇帝的特質：</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>元帝、成帝：</strong> 沉溺享樂，優柔寡斷</li>
+                    <li><strong>哀帝、平帝：</strong> 壽命短促，或年幼即位</li>
+                </ul>
+                <p style="margin-top:15px;"><strong>問題三：</strong> 以上皇帝是否具備治理政務的能力？會帶來什麼問題？</p>
+                <button class="option-btn" onclick="checkAnswer(this, true, 'sec2-step2')">A. 能力薄弱，政權容易旁落外戚之手</button>
+                <button class="option-btn" onclick="checkAnswer(this, true, 'sec2-step2')">B. 昏庸無能，無法制衡太后家族權力</button>
+                <button class="option-btn" onclick="checkAnswer(this, false)">C. 極具能力，只是不想親政</button>
+                <button class="option-btn" onclick="checkAnswer(this, false)">D. 勤政愛民，深受百姓愛戴</button>
+            </div>
+            <div id="sec2-step2" class="hidden-content">
+                <p>正確。由於君主<span class="history-term">昏庸無能</span>，政權旁落於皇太后<span class="history-term">王政君</span>之手，形成<span class="history-term">外戚專權</span>。</p>
+                <button class="stamp-btn" onclick="unlock('sec2-step3')">了解政治敗壞對社會的影響</button>
+            </div>
+            <div id="sec2-step3" class="hidden-content quiz-box">
+                <p><strong>政治敗壞引發社會動盪：</strong></p>
+                <p>當時社會形成了「<span class="history-term">富者田連阡陌，貧者無立錐之地</span>」的慘況。</p>
+                <p>加上頻發的自然災害（<span class="history-term">災異之說</span>），使百姓渴望一位「新聖人」降臨。</p>
+                <button class="stamp-btn" onclick="showNextSection('sec-3')">進入下一章：王莽的「表演」</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-section" id="sec-3">
+        <div class="container">
+            <h2>貳．人謀：聖人面具下的權謀</h2>
+            <div class="quiz-box">
+                <p><strong>對平民：</strong> 王莽生活極度節儉，將封賞捐給窮人，甚至在災荒時帶頭吃素。</p>
+                <button class="like-btn" onclick="unlockPart('莽-平民-下一部', 'sec3-scholar')">👍 為王莽的仁愛點贊</button>
+                <div id="莽-平民-下一部" class="hidden-content" style="margin-top:10px; color: var(--stamp-red);">已獲得平民支持！</div>
+            </div>
+            <div id="sec3-scholar" class="hidden-content quiz-box">
+                <p><strong>對士人：</strong> 王莽廣建太學，優待讀書人。士大夫紛紛稱讚他是「當代周公」。</p>
+                <button class="like-btn" onclick="unlockPart('莽-士人-下一部', 'sec3-symbol')">👍 為王莽的重才點贊</button>
+                <div id="莽-士人-下一部" class="hidden-content" style="margin-top:10px; color: var(--stamp-red);">已獲得讀書人擁護！</div>
+            </div>
+            <div id="sec3-symbol" class="hidden-content">
+                <div class="quiz-box">
+                    <p><strong>核心挑戰：</strong> 面對「忠君愛國」的阻力，王莽如何使篡位合法化？</p>
+                    <p><strong>點擊丹石：</strong></p>
+                    <div class="stone-container" onclick="breakStone()">
+                        <div class="stone-wrapper" id="stone-img"><span style="color:#eee;">( 漢 代 丹 石 )</span></div>
+                        <div class="stone-text" id="stone-content">告安漢公莽為皇帝</div>
+                    </div>
+                    <div id="stone-desc" class="hidden-content">
+                        <p>這就是<span class="history-term">符瑞之說</span>。王莽利用上天旨意化解士人的反對情緒。</p>
+                        <button class="stamp-btn" onclick="showNextSection('sec-4')">看王莽登基後的改制</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-section" id="sec-4">
+        <div class="container">
+            <h2>叁．理想的代價：盲目復古改制</h2>
+            
+            <div class="quiz-box">
+                <h3>第一階段：改革動機</h3>
+                <p>王莽奪位後，深信回歸古代制度才能拯救國家。他極度<span class="history-term">崇尚周禮</span>，決定展開全方位的<span class="history-term">復古改制</span>。</p>
+                <button class="stamp-btn" onclick="unlock('reform-intro')">查看復古改革項目</button>
+            </div>
+
+            <div id="reform-intro" class="hidden-content quiz-box">
+                <h3>第二階段：政策內容與思考</h3>
+                <p>請點擊下方項目並完成思考題：</p>
+                
+                <button class="option-btn" style="text-align:center; font-weight: bold;" onclick="unlock('c-land')">1. 土地改革：王田制</button>
+                <div id="c-land" class="hidden-content" style="background:white; padding:15px; border-left:5px solid var(--scroll-gold); margin-bottom:20px;">
+                    <p><strong>內容：</strong> 全國土地改名「王田」，<span class="highlight">禁止買賣</span>，強行收歸國有。</p>
+                    <hr style="margin: 10px 0;">
+                    <p><strong>思考題（一）：</strong> 這種做法會對當時最有權勢的「大地主」產生什麼影響？</p>
+                    <button class="option-btn" onclick="checkAnswer(this, true, 'c-money-nav')">A. 大地主利益受損，引發他們對新朝的強烈反抗</button>
+                    <button class="option-btn" onclick="checkAnswer(this, false)">B. 大地主會高興地交出土地，支持政府</button>
+                    <button class="option-btn" onclick="checkAnswer(this, false)">C. 土地買賣變得更頻繁，市場更活躍</button>
+                    <button class="option-btn" onclick="checkAnswer(this, false)">D. 農民立刻獲得大量肥沃土地，生活無憂</button>
+                </div>
+
+                <div id="c-money-nav" class="hidden-content">
+                    <button class="option-btn" style="text-align:center; font-weight: bold;" onclick="unlock('c-money')">2. 經濟改革：幣制改革</button>
+                </div>
+                
+                <div id="c-money" class="hidden-content" style="background:white; padding:15px; border-left:5px solid var(--scroll-gold); margin-bottom:20px;">
+                    <p><strong>內容：</strong> 短短十多年間<span class="highlight">四次更換貨幣</span>，換算比例極其混亂。</p>
+                    <hr style="margin: 10px 0;">
+                    <p><strong>思考題（二）：</strong> 頻繁更換貨幣且幣值不穩，對百姓和商人有何後果？</p>
+                    <button class="option-btn" onclick="checkAnswer(this, false)">A. 增加貨幣種類，方便出門購物</button>
+                    <button class="option-btn" onclick="checkAnswer(this, true, 'ref-impact')">B. 市場崩潰，經濟混亂，物價飛漲</button>
+                    <button class="option-btn" onclick="checkAnswer(this, false)">C. 漢朝舊幣升值，百姓爭相收藏</button>
+                    <button class="option-btn" onclick="checkAnswer(this, false)">D. 國家財政變得非常穩定，解決了民貧問題</button>
+                </div>
+            </div>
+
+            <div id="ref-impact" class="hidden-content quiz-box">
+                <h3>最終階段：改制的真實影響</h3>
+                <p>王莽無視時代變遷，這種<span class="history-term">盲目復古</span>最終令社會徹底失控：</p>
+                <ul style="margin: 15px 20px;">
+                    <li><strong>王田制：</strong> 觸動權貴利益，行政混亂，農民更苦。</li>
+                    <li><strong>幣制：</strong> 導致嚴重的通貨膨脹，經濟體系完全瓦解。</li>
+                </ul>
+                <button class="stamp-btn" onclick="startChaos()">觸發新朝滅亡</button>
+            </div>
+
+            <div class="chaos-anim" id="final-chaos">
+                <div class="chaos-txt">🔥 新朝滅亡 🔥</div>
+                <p style="margin-top:20px; font-size: 1.1rem;">
+                    <strong>史實：</strong> 改制失敗引發赤眉、綠林軍大規模起義，王莽被殺。<br>
+                    <strong>新篇章：</strong> <span class="history-term">漢光武帝劉秀</span>平定亂局，重建漢室，史稱<strong>東漢</strong>。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function checkAnswer(btn, isCorrect, nextId) {
+            if (isCorrect) {
+                btn.style.backgroundColor = 'var(--correct-green)';
+                btn.innerText += " ✅ (正確！)";
+                const brothers = btn.parentElement.querySelectorAll('.option-btn');
+                brothers.forEach(b => b.style.pointerEvents = 'none');
+                if (nextId) unlock(nextId);
+            } else {
+                btn.style.backgroundColor = 'var(--wrong-red)';
+                if (!btn.innerText.includes("❌")) btn.innerText += " ❌ (不符史實，請再思考)";
+            }
+        }
+
+        function unlock(id) {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'block';
+        }
+
+        function unlockPart(curr, next) {
+            unlock(curr);
+            unlock(next);
+        }
+
+        function breakStone() {
+            document.getElementById('stone-img').style.display = 'none';
+            document.getElementById('stone-content').style.display = 'inline-block';
+            unlock('stone-desc');
+        }
+
+        function showNextSection(nextId) {
+            const nextSec = document.getElementById(nextId);
+            nextSec.classList.add('active');
+            setTimeout(() => { nextSec.scrollIntoView({ behavior: 'smooth' }); }, 100);
+        }
+
+        function startChaos() {
+            document.getElementById('final-chaos').style.display = 'block';
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.page-section').forEach(section => observer.observe(section));
+    </script>
+</body>
+</html>
